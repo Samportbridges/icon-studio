@@ -478,7 +478,10 @@ class ProgramPage(QWidget):
                 box.addButton("知道了", QMessageBox.ButtonRole.RejectRole)
                 box.exec()
                 if btn_admin is not None and box.clickedButton() is btn_admin:
-                    self.relaunch_as_admin()
+                    # 提权重启是主窗口的事（要保存整窗状态），页面只负责发起
+                    win = self.window()
+                    if hasattr(win, "relaunch_as_admin"):
+                        win.relaunch_as_admin()
 
     # -- 还原默认 ------------------------------------------------------
     def _related_entries(self, targets: list[Path]) -> list[dict]:
